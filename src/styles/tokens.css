@@ -1,0 +1,51 @@
+/*
+  Dirección visual — Ortook
+  Concepto: la hoja de especificaciones de un taller de calzado técnico.
+  Los tenis ortopédicos se anuncian con precisión: líneas guía punteadas,
+  etiquetas monoespaciadas tipo "spec sheet" y numeración de referencia,
+  como si cada zapato viniera con su propio plano de manufactura.
+  Sobre esa base clínica y exacta, un solo acento vivo marca todo lo
+  "personalizable": el color de la energía y la elección del cliente.
+*/
+
+:root {
+  /* Color */
+  --ink: #16241f;           /* texto principal, líneas técnicas */
+  --paper: #eef1ea;         /* fondo base, gris-verde papel de plano */
+  --paper-raised: #ffffff;  /* tarjetas / superficies elevadas */
+  --support: #3d6b63;       /* verde-azulado clínico — soporte, marca */
+  --support-dim: #cddbd4;   /* soporte suave para fondos/hover */
+  --energy: #e0502f;        /* acento vivo — personalización, CTA */
+  --energy-dim: #f6d9cd;    /* acento suave para chips/estados */
+  --sand: #ded6c4;          /* neutro cálido — bordes, separadores */
+  --line: #16241f33;        /* líneas guía punteadas (20% ink) */
+
+  /* Tipografía */
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  /* Escala tipográfica */
+  --fs-xs: 0.72rem;
+  --fs-sm: 0.85rem;
+  --fs-base: 1rem;
+  --fs-md: 1.15rem;
+  --fs-lg: 1.6rem;
+  --fs-xl: 2.4rem;
+  --fs-2xl: 3.6rem;
+
+  /* Espaciado */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 1rem;
+  --sp-4: 1.5rem;
+  --sp-5: 2.5rem;
+  --sp-6: 4rem;
+  --sp-7: 6rem;
+
+  /* Layout */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --max-width: 1240px;
+  --header-h: 76px;
+}

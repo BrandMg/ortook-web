@@ -1,0 +1,20 @@
+.shoe-preview {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  padding: var(--sp-4);
+}
+
+.shoe-preview svg {
+  width: 100%;
+  max-width: 420px;
+}
+
+.shoe-preview__texture {
+  transition: opacity 0.15s ease;
+}

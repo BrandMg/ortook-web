@@ -1,0 +1,20 @@
+.placeholder {
+  padding: var(--sp-6) var(--sp-4) var(--sp-7);
+  min-height: 50vh;
+}
+
+.placeholder h1 {
+  font-size: var(--fs-xl);
+  margin: var(--sp-2) 0 var(--sp-3);
+}
+
+.placeholder__copy {
+  max-width: 56ch;
+  color: var(--ink);
+  opacity: 0.8;
+  margin-bottom: var(--sp-5);
+}
+
+.placeholder__box {
+  min-height: 260px;
+}
