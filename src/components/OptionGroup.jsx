@@ -4,7 +4,7 @@ export default function OptionGroup({ label, tag, options, value, onChange }) {
   return (
     <fieldset className="option-group">
       <legend>
-        <span className="spec-tag">{tag}</span>
+        <span className="badge badge--mint">{tag}</span>
         <span className="option-group__label">{label}</span>
       </legend>
       <div className="option-group__swatches" role="radiogroup" aria-label={label}>

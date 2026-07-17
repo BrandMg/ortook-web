@@ -1,38 +1,52 @@
 /*
-  Dirección visual — Ortook
-  Concepto: la hoja de especificaciones de un taller de calzado técnico.
-  Los tenis ortopédicos se anuncian con precisión: líneas guía punteadas,
-  etiquetas monoespaciadas tipo "spec sheet" y numeración de referencia,
-  como si cada zapato viniera con su propio plano de manufactura.
-  Sobre esa base clínica y exacta, un solo acento vivo marca todo lo
-  "personalizable": el color de la energía y la elección del cliente.
+  Dirección visual — Ortook (v2, "taller de calzado" → "patio de recreo")
+  Concepto: un consultorio de podología pintado por los niños que lo visitan.
+  La base sigue siendo clara y confiable (mucho blanco, jerarquía simple,
+  botones grandes y legibles) para que un papá/mamá sienta que compra algo
+  serio; encima de esa base viven formas sueltas —nubes, estrellas, gotas,
+  huellas de pisada— que flotan despacio y reaccionan un poco al mouse/scroll,
+  como si el sitio respirara.
 */
 
 :root {
-  /* Color */
-  --ink: #16241f;           /* texto principal, líneas técnicas */
-  --paper: #eef1ea;         /* fondo base, gris-verde papel de plano */
-  --paper-raised: #ffffff;  /* tarjetas / superficies elevadas */
-  --support: #3d6b63;       /* verde-azulado clínico — soporte, marca */
-  --support-dim: #cddbd4;   /* soporte suave para fondos/hover */
-  --energy: #e0502f;        /* acento vivo — personalización, CTA */
-  --energy-dim: #f6d9cd;    /* acento suave para chips/estados */
-  --sand: #ded6c4;          /* neutro cálido — bordes, separadores */
-  --line: #16241f33;        /* líneas guía punteadas (20% ink) */
+  /* Base neutra (confianza) */
+  --ink: #22303f;            /* texto principal, buena legibilidad */
+  --paper: #ffffff;          /* fondo principal, limpio */
+  --paper-tint: #f6f9fc;     /* fondo alterno suave, casi blanco */
+  --paper-raised: #ffffff;
+  --line: #22303f1f;         /* líneas/bordes sutiles */
+
+  /* Color de marca (ancla "médica" seria) */
+  --brand: #2f7fb0;          /* azul confiable, usado en textos clave/CTA secundario */
+  --brand-dim: #e3f0f8;
+
+  /* Paleta juguetona (acentos, decoraciones, swatches) */
+  --coral: #ff6f61;
+  --coral-dim: #ffe1dc;
+  --sun: #ffc94d;
+  --sun-dim: #fff2d6;
+  --mint: #2bc4a0;
+  --mint-dim: #d9f5ee;
+  --sky: #4fb3e8;
+  --sky-dim: #e3f4fc;
+  --grape: #9b6bd6;
+  --grape-dim: #efe4fb;
+  --pink: #ff8fb1;
+  --pink-dim: #ffe6ee;
 
   /* Tipografía */
-  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+  --font-display: "Fredoka", "Baloo 2", "Comic Sans MS", sans-serif;
+  --font-body: "Nunito", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Nunito", sans-serif; /* ya no usamos monoespaciada, se conserva el nombre por compatibilidad */
 
   /* Escala tipográfica */
-  --fs-xs: 0.72rem;
-  --fs-sm: 0.85rem;
-  --fs-base: 1rem;
-  --fs-md: 1.15rem;
-  --fs-lg: 1.6rem;
-  --fs-xl: 2.4rem;
-  --fs-2xl: 3.6rem;
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.92rem;
+  --fs-base: 1.05rem;
+  --fs-md: 1.25rem;
+  --fs-lg: 1.8rem;
+  --fs-xl: 2.6rem;
+  --fs-2xl: 3.8rem;
 
   /* Espaciado */
   --sp-1: 0.25rem;
@@ -44,8 +58,13 @@
   --sp-7: 6rem;
 
   /* Layout */
-  --radius-sm: 4px;
-  --radius-md: 8px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-pill: 999px;
   --max-width: 1240px;
-  --header-h: 76px;
+  --header-h: 84px;
+
+  /* Sombra juguetona (tipo "sticker") */
+  --shadow-pop: 0 10px 0 0 rgba(34, 48, 63, 0.08);
+  --shadow-soft: 0 14px 34px -12px rgba(34, 48, 63, 0.22);
 }

@@ -3,6 +3,13 @@ import "./Footer.css";
 export default function Footer() {
   return (
     <footer className="footer">
+      <svg className="footer__wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d="M0 30 C 150 60 300 0 450 20 C 600 40 750 60 900 30 C 1050 0 1150 20 1200 30 L1200 60 L0 60 Z"
+          style={{ fill: "var(--paper)" }}
+        />
+      </svg>
+
       <div className="container footer__inner">
         <div className="footer__brand">
           <span className="header__logo-mark" aria-hidden="true">OK</span>
@@ -12,7 +19,7 @@ export default function Footer() {
         </div>
 
         <div className="footer__col">
-          <p className="spec-tag">Navegación</p>
+          <p className="badge badge--mint">Navegación</p>
           <ul>
             <li><a href="/">Inicio</a></li>
             <li><a href="/productos">Nuestros productos</a></li>
@@ -22,7 +29,7 @@ export default function Footer() {
         </div>
 
         <div className="footer__col">
-          <p className="spec-tag">Sucursales</p>
+          <p className="badge badge--coral">Sucursales</p>
           <ul>
             <li>Andares</li>
             <li>Centro Sur</li>
@@ -30,7 +37,7 @@ export default function Footer() {
         </div>
 
         <div className="footer__col">
-          <p className="spec-tag">Contacto</p>
+          <p className="badge badge--grape">Contacto</p>
           <ul>
             <li>hola@ortook.mx</li>
             <li>+52 33 0000 0000</li>

@@ -1,8 +1,12 @@
 .personaliza {
+  position: relative;
   padding: var(--sp-6) var(--sp-4) var(--sp-7);
+  overflow: hidden;
 }
 
 .personaliza__header {
+  position: relative;
+  z-index: 1;
   max-width: 640px;
   margin-bottom: var(--sp-5);
 }
@@ -10,15 +14,18 @@
 .personaliza__header h1 {
   font-size: var(--fs-xl);
   margin: var(--sp-2) 0 var(--sp-3);
+  color: var(--ink);
 }
 
 .personaliza__intro {
   color: var(--ink);
-  opacity: 0.8;
+  opacity: 0.75;
   font-size: var(--fs-md);
 }
 
 .personaliza__grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1.3fr 1fr;
   gap: var(--sp-5);
@@ -31,27 +38,27 @@
 }
 
 .personaliza__panel {
-  background: var(--paper-raised);
-  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
   padding: var(--sp-4);
 }
 
 .personaliza__panel-title {
   font-size: var(--fs-md);
   margin-bottom: var(--sp-4);
+  color: var(--ink);
 }
 
 .personaliza__more {
   padding-top: var(--sp-3);
-  color: var(--support);
-  font-size: var(--fs-sm);
 }
 
 .personaliza__more p:last-child {
   color: var(--ink);
   opacity: 0.6;
   font-style: italic;
-  margin-top: var(--sp-1);
+  margin-top: var(--sp-2);
 }
 
 .personaliza__cta {

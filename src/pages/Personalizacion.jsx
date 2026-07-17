@@ -1,42 +1,49 @@
 import { useState } from "react";
 import ShoePreview from "../components/ShoePreview";
 import OptionGroup from "../components/OptionGroup";
+import FloatingShapes from "../components/FloatingShapes";
 import "./Personalizacion.css";
 
 const PRIMARY_OPTIONS = [
-  { id: "energy", name: "Coral", color: "#e0502f" },
-  { id: "support", name: "Verde taller", color: "#3d6b63" },
-  { id: "ink", name: "Tinta", color: "#16241f" },
-  { id: "sand", name: "Arena", color: "#ded6c4" },
-  { id: "white", name: "Blanco", color: "#ffffff" },
+  { id: "coral", name: "Coral", color: "#ff6f61" },
+  { id: "sky", name: "Cielo", color: "#4fb3e8" },
+  { id: "mint", name: "Menta", color: "#2bc4a0" },
+  { id: "grape", name: "Uva", color: "#9b6bd6" },
+  { id: "sun", name: "Sol", color: "#ffc94d" },
 ];
 
 const SECONDARY_OPTIONS = [
   { id: "white", name: "Blanco", color: "#ffffff" },
-  { id: "ink", name: "Tinta", color: "#16241f" },
-  { id: "energy", name: "Coral", color: "#e0502f" },
-  { id: "support", name: "Verde taller", color: "#3d6b63" },
-  { id: "sand", name: "Arena", color: "#ded6c4" },
+  { id: "pink", name: "Rosa", color: "#ff8fb1" },
+  { id: "sky", name: "Cielo", color: "#4fb3e8" },
+  { id: "sun", name: "Sol", color: "#ffc94d" },
+  { id: "ink", name: "Tinta", color: "#22303f" },
 ];
 
 const SOLE_OPTIONS = [
   { id: "white", name: "Blanco", color: "#ffffff" },
-  { id: "ink", name: "Tinta", color: "#16241f" },
-  { id: "support", name: "Verde taller", color: "#3d6b63" },
-  { id: "energy", name: "Coral", color: "#e0502f" },
-  { id: "sand", name: "Arena", color: "#ded6c4" },
+  { id: "ink", name: "Tinta", color: "#22303f" },
+  { id: "mint", name: "Menta", color: "#2bc4a0" },
+  { id: "coral", name: "Coral", color: "#ff6f61" },
+  { id: "sun", name: "Sol", color: "#ffc94d" },
 ];
 
 const PATTERN_OPTIONS = [
-  { id: "liso", name: "Liso", color: "#eef1ea" },
-  { id: "rayas", name: "Rayas", color: "#d7ddd3" },
-  { id: "puntos", name: "Puntos", color: "#cddbd4" },
-  { id: "olas", name: "Olas", color: "#c3d3cb" },
-  { id: "zigzag", name: "Zigzag", color: "#b8cac0" },
+  { id: "liso", name: "Liso", color: "#f6f9fc" },
+  { id: "rayas", name: "Rayas", color: "#e3f4fc" },
+  { id: "puntos", name: "Puntos", color: "#d9f5ee" },
+  { id: "olas", name: "Olas", color: "#ffe1dc" },
+  { id: "zigzag", name: "Zigzag", color: "#efe4fb" },
+];
+
+const PAGE_SHAPES = [
+  { type: "star", top: "6%", left: "4%", size: "30px", color: "var(--sun)", anim: "spin", parallax: 12 },
+  { type: "cloud", top: "14%", right: "6%", size: "60px", color: "var(--sky)", anim: "a", parallax: 10 },
+  { type: "dot", bottom: "10%", left: "10%", size: "18px", color: "var(--pink)", anim: "b", parallax: 16 },
 ];
 
 export default function Personalizacion() {
-  const [primary, setPrimary] = useState("support");
+  const [primary, setPrimary] = useState("sky");
   const [secondary, setSecondary] = useState("white");
   const [sole, setSole] = useState("ink");
   const [pattern, setPattern] = useState("liso");
@@ -45,8 +52,10 @@ export default function Personalizacion() {
 
   return (
     <section className="personaliza container">
+      <FloatingShapes shapes={PAGE_SHAPES} />
+
       <header className="personaliza__header">
-        <p className="spec-tag">[05] Configurador</p>
+        <p className="badge badge--coral">Configurador</p>
         <h1>Diseña tu par</h1>
         <p className="personaliza__intro">
           Elige los colores y el detalle de tu tenis ortopédico. La vista previa se
@@ -68,28 +77,28 @@ export default function Personalizacion() {
           <h2 className="personaliza__panel-title">Selecciona los detalles</h2>
 
           <OptionGroup
-            tag="[a] Superficie principal"
+            tag="Superficie principal"
             label="Color principal"
             options={PRIMARY_OPTIONS}
             value={primary}
             onChange={setPrimary}
           />
           <OptionGroup
-            tag="[b] Panel lateral"
+            tag="Panel lateral"
             label="Color secundario"
             options={SECONDARY_OPTIONS}
             value={secondary}
             onChange={setSecondary}
           />
           <OptionGroup
-            tag="[c] Base"
+            tag="Base"
             label="Color de suela"
             options={SOLE_OPTIONS}
             value={sole}
             onChange={setSole}
           />
           <OptionGroup
-            tag="[d] Textura"
+            tag="Textura"
             label="Personaje favorito"
             options={PATTERN_OPTIONS}
             value={pattern}
@@ -97,7 +106,7 @@ export default function Personalizacion() {
           />
 
           <div className="personaliza__more">
-            <p className="spec-tag">[e] Próximamente</p>
+            <p className="badge badge--grape">Próximamente</p>
             <p>Otros detalles por verse…</p>
           </div>
 

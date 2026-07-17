@@ -4,37 +4,42 @@
   align-items: center;
   gap: var(--sp-3);
   padding: var(--sp-3);
-  background: var(--paper-raised);
-  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
 }
 
 .branch-card__number {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  border: 1px solid var(--ink);
-  font-family: var(--font-mono);
+  background: var(--sun);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: var(--fs-sm);
   flex-shrink: 0;
 }
 
 .branch-card__name {
   font-size: var(--fs-base);
-  font-weight: 600;
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--ink);
 }
 
 .branch-card__line {
   font-size: var(--fs-sm);
   color: var(--ink);
-  opacity: 0.85;
+  opacity: 0.8;
 }
 
 .branch-card__line--muted {
-  font-family: var(--font-mono);
+  font-weight: 700;
   font-size: var(--fs-xs);
-  color: var(--support);
+  color: var(--brand);
   opacity: 1;
   margin-top: var(--sp-1);
 }
@@ -44,10 +49,12 @@
   height: 72px;
 }
 
-.branch-card__image .img-placeholder {
+.branch-card__image .img-placeholder,
+.branch-card__image .img-frame {
   min-height: 0;
   height: 100%;
-  font-size: 0.55rem;
+  font-size: 0.62rem;
+  border-radius: var(--radius-sm);
 }
 
 @media (max-width: 560px) {

@@ -14,8 +14,9 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--fs-base);
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4 {
@@ -51,44 +52,77 @@ img {
 }
 
 :focus-visible {
-  outline: 2px solid var(--energy);
+  outline: 3px solid var(--brand);
   outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .container {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 var(--sp-4);
+  position: relative;
 }
 
-/* Etiqueta tipo "spec sheet": [N] TEXTO EN MONOESPACIADO */
-.spec-tag {
+/* Insignia redonda y colorida (reemplaza la etiqueta tipo "spec sheet") */
+.badge {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: var(--fs-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--support);
+  letter-spacing: 0.01em;
+  color: var(--brand);
+  background: var(--brand-dim);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
 }
 
-.spec-tag::before {
+.badge::before {
   content: "";
-  width: 6px;
-  height: 6px;
-  background: var(--energy);
+  width: 8px;
+  height: 8px;
+  background: var(--coral);
   border-radius: 50%;
   flex-shrink: 0;
 }
 
-/* Marco de imagen real, mismo motivo de plano técnico pero con foto */
+.badge--coral { color: var(--coral); background: var(--coral-dim); }
+.badge--coral::before { background: var(--coral); }
+.badge--mint { color: var(--mint); background: var(--mint-dim); }
+.badge--mint::before { background: var(--mint); }
+.badge--grape { color: var(--grape); background: var(--grape-dim); }
+.badge--grape::before { background: var(--grape); }
+
+/* Placeholder de imagen — versión juguetona (esquinas redondas, borde de color) */
+.img-placeholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  background: var(--paper-tint);
+  border: 2.5px dashed var(--sky);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  text-align: center;
+  padding: var(--sp-3);
+}
+
 .img-frame {
   position: relative;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  border: 2.5px solid var(--paper);
+  box-shadow: var(--shadow-soft);
 }
 
 .img-frame img {
@@ -98,49 +132,6 @@ img {
   display: block;
 }
 
-/* Placeholder de imagen dentro del motivo de "plano técnico" */
-.img-placeholder {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  min-height: 160px;
-  background: var(--paper-raised);
-  border: 1px dashed var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--support);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-align: center;
-  padding: var(--sp-3);
-}
-
-.img-placeholder::before,
-.img-placeholder::after {
-  content: "";
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border: 1px solid var(--support);
-}
-
-.img-placeholder::before {
-  top: -1px;
-  left: -1px;
-  border-right: none;
-  border-bottom: none;
-}
-
-.img-placeholder::after {
-  bottom: -1px;
-  right: -1px;
-  border-left: none;
-  border-top: none;
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -148,6 +139,40 @@ img {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Revelado suave al hacer scroll (usado por <Reveal>) */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animaciones compartidas para decoraciones flotantes */
+@keyframes float-a {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(6px, -14px) rotate(6deg); }
+}
+
+@keyframes float-b {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-10px, 10px) rotate(-8deg); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
