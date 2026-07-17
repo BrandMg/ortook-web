@@ -82,6 +82,22 @@ img {
   flex-shrink: 0;
 }
 
+/* Marco de imagen real, mismo motivo de plano técnico pero con foto */
+.img-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 /* Placeholder de imagen dentro del motivo de "plano técnico" */
 .img-placeholder {
   position: relative;

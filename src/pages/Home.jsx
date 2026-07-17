@@ -4,21 +4,30 @@ import ImagePlaceholder from "../components/ImagePlaceholder";
 import BranchCard from "../components/BranchCard";
 import "./Home.css";
 
+// 1. Copia tus fotos a src/assets/hero/ (ej. banner-1.jpg, banner-2.jpg, banner-3.jpg)
+// 2. Descomenta los imports de abajo y ajústalos a tus nombres de archivo reales:
+import banner1 from "../assets/images/banner-1.jpg";
+import banner2 from "../assets/images/banner-2.jpg";
+import banner3 from "../assets/images/banner-3.jpg";
+
 const SLIDES = [
   {
     tag: "[01] Ajuste anatómico",
     title: "Cada paso, calculado a tu medida",
     copy: "Plantilla ortopédica y horma personalizadas según el estudio de tu pisada.",
+    image: banner1, // reemplaza por `banner1` una vez que importes la imagen
   },
   {
     tag: "[02] Diseña el tuyo",
     title: "Elige color, suela y detalle",
     copy: "Personaliza cada tenis en minutos y míralo en tiempo real antes de pedirlo.",
+    image: banner2, // banner2
   },
   {
     tag: "[03] Hecho en taller propio",
     title: "Producción bajo pedido en Guadalajara",
     copy: "Cada par se arma y revisa a mano en nuestro taller antes de salir a tu puerta.",
+    image: banner3, // banner3
   },
 ];
 
@@ -51,7 +60,12 @@ export default function Home() {
     <>
       <section className="hero" aria-label="Destacados">
         <div className="hero__banner">
-          <ImagePlaceholder label={`Banner ${active + 1} de ${SLIDES.length}`} className="hero__image" />
+          <ImagePlaceholder
+            src={SLIDES[active].image}
+            alt={SLIDES[active].title}
+            label={`Banner ${active + 1} de ${SLIDES.length}`}
+            className="hero__image"
+          />
         </div>
 
         <div className="container hero__below">
